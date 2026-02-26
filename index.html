@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#32675a",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#1c1f22",
+                        "accent-green": "#a3b18a",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .student-mode::after {
+            content: "STUDY MODE";
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            background: #22c55e;
+            color: black;
+            padding: 4px 8px;
+            font-size: 10px;
+            font-weight: bold;
+            border-radius: 4px;
+            z-index: 9999;
+        }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-[#121716] dark:text-gray-200 transition-colors duration-300">
+    <div class="relative flex h-screen w-full flex-col overflow-hidden">
+        <!-- Header / TopNavBar -->
+        <!-- Header / TopNavBar -->
+        <header class="flex items-center justify-between px-8 py-4 border-b border-gray-200 dark:border-gray-800">
+            <div class="flex items-center gap-3">
+                <!-- Tab Container -->
+                <div id="leaf-tabs-container" class="flex items-center gap-2 overflow-x-auto max-w-2xl scrollbar-hide">
+                    <!-- Tabs will be injected here by renderer.js -->
+                </div>
+
+                <button id="add-tab-btn" class="p-1.5 rounded-lg hover:bg-primary/10 text-primary transition-colors"
+                    title="New Tab">
+                    <span class="material-symbols-outlined">add</span>
+                </button>
+            </div>
+
+            <div class="flex items-center gap-6">
+                <!-- Kept existing right-side controls -->
+                <div class="flex items-center gap-2">
+                    <button id="dev-mode-btn" onclick="toggleDeveloperMode()"
+                        class="px-3 py-1 rounded-lg bg-orange-200 dark:bg-orange-900 text-orange-700 text-xs font-bold hover:opacity-80 transition-opacity">
+                        DEV
+                    </button>
+                    <button id="student-mode-btn" onclick="toggleStudentModeUI()"
+                        class="px-3 py-1 rounded-lg border border-green-600 text-green-700 dark:text-green-400 text-xs font-bold hover:bg-green-50 dark:hover:bg-green-900/30 transition-all">
+                        STUDY
+                    </button>
+                    <button
+                        class="p-2 rounded-lg bg-gray-200/50 dark:bg-gray-800 hover:bg-primary/10 transition-colors text-primary">
+                        <span class="material-symbols-outlined">energy_savings_leaf</span>
+                    </button>
+                    <button
+                        class="p-2 rounded-lg bg-gray-200/50 dark:bg-gray-800 hover:bg-primary/10 transition-colors">
+                        <span class="material-symbols-outlined">settings</span>
+                    </button>
+                    <button class="p-2 rounded-lg bg-gray-200/50 dark:bg-gray-800 hover:bg-primary/10 transition-colors"
+                        onclick="document.documentElement.classList.toggle('dark')">
+                        <span class="material-symbols-outlined">dark_mode</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+        <!-- Main Content Area -->
+        <main class="flex-1 flex flex-col items-center justify-center px-4 max-w-5xl mx-auto w-full">
+            <!-- Headline & Search -->
+            <div class="w-full max-w-2xl mb-16 text-center">
+                <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-8">What are we growing today?</h1>
+                <div class="relative group">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                        <span
+                            class="material-symbols-outlined text-gray-400 group-focus-within:text-primary">search</span>
+                    </div>
+                    <input id="search-input"
+                        class="block w-full pl-12 pr-4 py-4 bg-white dark:bg-gray-800 border-none rounded-xl shadow-sm ring-1 ring-gray-200 dark:ring-gray-700 focus:ring-2 focus:ring-primary outline-none text-lg placeholder:text-gray-400 transition-all"
+                        placeholder="Search the web or enter URL" type="text" />
+                </div>
+                <div id="quick-links" class="mt-6 flex flex-wrap justify-center gap-3">
+                    <button
+                        class="px-4 py-1.5 rounded-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-xs font-semibold hover:border-primary transition-colors">GitHub</button>
+                    <button
+                        class="px-4 py-1.5 rounded-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-xs font-semibold hover:border-primary transition-colors">Figma</button>
+                    <button
+                        class="px-4 py-1.5 rounded-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-xs font-semibold hover:border-primary transition-colors">Notion</button>
+                    <button
+                        class="px-4 py-1.5 rounded-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-xs font-semibold hover:border-primary transition-colors">Cal.com</button>
+                </div>
+            </div>
+            <!-- Smart Groups Section -->
+            <div class="w-full">
+                <div class="flex items-center justify-between px-2 mb-6">
+                    <h2 class="text-xl font-bold tracking-tight">Smart Groups</h2>
+                    <button class="text-primary text-sm font-bold flex items-center gap-1 hover:underline">
+                        <span class="material-symbols-outlined text-base">add</span> New Group
+                    </button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Group 1 -->
+                    <div
+                        class="group relative flex flex-col p-5 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 hover:border-primary/50 transition-all cursor-pointer">
+                        <div class="flex justify-between items-start mb-4">
+                            <div
+                                class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+                                <span class="material-symbols-outlined">work</span>
+                            </div>
+                            <button class="text-gray-400 hover:text-primary transition-colors" title="Hibernate group">
+                                <span class="material-symbols-outlined text-lg">potted_plant</span>
+                            </button>
+                        </div>
+                        <h3 class="text-lg font-bold">Deep Work</h3>
+                        <p class="text-gray-500 dark:text-gray-400 text-sm">8 Tabs active • 120MB RAM</p>
+                        <div class="mt-4 flex gap-1.5 overflow-hidden">
+                            <div class="w-6 h-6 rounded bg-gray-100 dark:bg-gray-700"></div>
+                            <div class="w-6 h-6 rounded bg-gray-100 dark:bg-gray-700"></div>
+                            <div class="w-6 h-6 rounded bg-gray-100 dark:bg-gray-700"></div>
+                        </div>
+                        <div
+                            class="absolute bottom-0 left-0 h-1 w-0 group-hover:w-full bg-primary transition-all duration-300 rounded-b-xl">
+                        </div>
+                    </div>
+                    <!-- Group 2 -->
+                    <div
+                        class="group relative flex flex-col p-5 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 hover:border-primary/50 transition-all cursor-pointer">
+                        <div class="flex justify-between items-start mb-4">
+                            <div
+                                class="w-10 h-10 rounded-lg bg-accent-green/20 flex items-center justify-center text-primary">
+                                <span class="material-symbols-outlined">science</span>
+                            </div>
+                            <span
+                                class="px-2 py-0.5 rounded text-[10px] font-bold bg-gray-100 dark:bg-gray-900 text-gray-500">HIBERNATING</span>
+                        </div>
+                        <h3 class="text-lg font-bold">Research</h3>
+                        <p class="text-gray-500 dark:text-gray-400 text-sm">14 Tabs resting • 0MB RAM</p>
+                        <div class="mt-4 flex gap-1.5 opacity-40">
+                            <div class="w-6 h-6 rounded bg-gray-100 dark:bg-gray-700"></div>
+                            <div class="w-6 h-6 rounded bg-gray-100 dark:bg-gray-700"></div>
+                        </div>
+                    </div>
+                    <!-- Group 3 -->
+                    <div
+                        class="group relative flex flex-col p-5 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 hover:border-primary/50 transition-all cursor-pointer">
+                        <div class="flex justify-between items-start mb-4">
+                            <div
+                                class="w-10 h-10 rounded-lg bg-orange-100 dark:bg-orange-900/20 flex items-center justify-center text-orange-600">
+                                <span class="material-symbols-outlined">hub</span>
+                            </div>
+                            <button class="text-gray-400 hover:text-primary transition-colors">
+                                <span class="material-symbols-outlined text-lg">potted_plant</span>
+                            </button>
+                        </div>
+                        <h3 class="text-lg font-bold">Social</h3>
+                        <p class="text-gray-500 dark:text-gray-400 text-sm">3 Tabs active • 45MB RAM</p>
+                        <div class="mt-4 flex gap-1.5 overflow-hidden">
+                            <div class="w-6 h-6 rounded bg-gray-100 dark:bg-gray-700"></div>
+                        </div>
+                        <div
+                            class="absolute bottom-0 left-0 h-1 w-0 group-hover:w-full bg-primary transition-all duration-300 rounded-b-xl">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <!-- Energy Saved Dashboard (Footer) -->
+        <footer
+            class="mt-auto border-t border-gray-200 dark:border-gray-800 bg-white/50 dark:bg-gray-900/50 backdrop-blur-sm px-8 py-4">
+            <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-6">
+                    <div class="flex items-center gap-3">
+                        <div class="relative w-12 h-12 flex items-center justify-center">
+                            <!-- Leaf Growth Graphic -->
+                            <svg class="w-10 h-10 text-primary opacity-20" viewbox="0 0 24 24">
+                                <path
+                                    d="M17,8C8,10 5.9,16.17 3.82,21.34L5.71,22L6.66,19.7C7.14,19.87 7.64,20 8,20C19,20 22,3 22,3C21,5 14,5.25 9,6.25C4,7.25 2,11.5 2,13.5C2,15.5 3.75,17.25 3.75,17.25C7,11 17,8 17,8Z"
+                                    fill="currentColor"></path>
+                            </svg>
+                            <svg class="w-10 h-10 text-primary absolute bottom-0 left-0" viewbox="0 0 24 24">
+                                <path
+                                    d="M17,8C8,10 5.9,16.17 3.82,21.34L5.71,22L6.66,19.7C7.14,19.87 7.64,20 8,20C19,20 22,3 22,3C21,5 14,5.25 9,6.25C4,7.25 2,11.5 2,13.5C2,15.5 3.75,17.25 3.75,17.25C7,11 17,8 17,8Z"
+                                    fill="currentColor" style="clip-path: inset(20% 0 0 0);"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-xs uppercase tracking-widest font-bold text-gray-500 dark:text-gray-400">
+                                Today's Impact</p>
+                            <p id="ram-usage" class="text-lg font-bold leading-tight">1.2GB RAM Saved <span
+                                    class="text-primary text-sm font-medium">+15min Battery</span></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-6">
+                    <div class="flex flex-col items-end">
+                        <span class="text-[10px] font-bold text-primary uppercase">Eco-Mode Active</span>
+                        <span id="system-overhead" class="text-xs text-gray-500">System overhead: 2.1%</span>
+                    </div>
+                    <div class="h-8 w-[1px] bg-gray-200 dark:border-gray-800"></div>
+                    <button
+                        class="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg font-bold text-sm hover:opacity-90 transition-opacity">
+                        <span class="material-symbols-outlined text-sm">bolt</span> Performance
+                    </button>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+
+    <!-- Background Decoration -->
+    <div
+        class="fixed top-0 right-0 -z-10 w-1/2 h-1/2 bg-gradient-to-bl from-primary/5 to-transparent pointer-events-none">
+    </div>
+    <div
+        class="fixed bottom-0 left-0 -z-10 w-1/3 h-1/3 bg-gradient-to-tr from-accent-green/5 to-transparent pointer-events-none">
+    </div>
+    <script src="./renderer.js"></script>
+</body>
+
+</html>

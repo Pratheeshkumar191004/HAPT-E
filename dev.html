@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: { extend: { colors: { "primary": "#32675a", "accent-green": "#a3b18a" } } }
+        };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <style>
+        body { font-family: 'Manrope', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; }
+    </style>
+</head>
+<body class="bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-200">
+    <div class="p-4 flex flex-col gap-4 h-full">
+        <div class="flex items-center justify-between border-b border-gray-100 dark:border-gray-700 pb-2" style="-webkit-app-region: drag;">
+            <h3 class="font-bold text-lg flex items-center gap-2">
+                <span class="material-symbols-outlined text-orange-500">terminal</span>
+                Dev Tools
+            </h3>
+            <div class="flex items-center gap-2">
+                <button id="tab-api" class="text-xs font-bold px-2 py-1 rounded text-primary shadow-sm" style="-webkit-app-region: no-drag;">API</button>
+                <button id="tab-scrape" class="text-xs font-bold px-2 py-1 text-gray-500" style="-webkit-app-region: no-drag;">Scrape</button>
+                <button id="dev-close-btn" class="text-gray-400 hover:text-red-500 p-1 rounded" style="-webkit-app-region: no-drag;">
+                    <span class="material-symbols-outlined text-lg">close</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- API Tester Section -->
+        <div id="section-api" class="flex flex-col gap-3 h-full overflow-hidden">
+            <input id="api-url" type="text" placeholder="https://jsonplaceholder.typicode.com/todos/1"
+                class="w-full bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded px-3 py-2 text-sm font-mono focus:ring-2 focus:ring-primary outline-none">
+            <div class="flex gap-2">
+                <select id="api-method"
+                    class="bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded px-2 py-1 text-xs font-bold focus:ring-2 focus:ring-primary outline-none">
+                    <option value="GET">GET</option>
+                    <option value="POST">POST</option>
+                    <option value="PUT">PUT</option>
+                    <option value="DELETE">DELETE</option>
+                </select>
+                <button id="api-send-btn"
+                    class="flex-1 bg-primary text-white text-xs font-bold rounded hover:opacity-90 transition-opacity">Send Request</button>
+            </div>
+            <textarea id="api-body" placeholder='{"key": "value"}'
+                class="w-full h-20 bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded px-3 py-2 text-xs font-mono focus:ring-2 focus:ring-primary outline-none resize-none"></textarea>
+            <pre id="api-output"
+                class="flex-1 bg-gray-900 text-green-400 p-3 rounded-lg text-[10px] font-mono overflow-auto min-h-[150px] whitespace-pre-wrap border border-gray-700">Response will appear here...</pre>
+        </div>
+
+        <!-- Scrape Section -->
+        <div id="section-scrape" class="hidden flex-col gap-3 h-full overflow-hidden">
+            <div
+                class="flex items-center gap-2 text-xs text-gray-500 bg-blue-50 dark:bg-blue-900/20 p-2 rounded border border-blue-100 dark:border-blue-900">
+                <span class="material-symbols-outlined text-sm">info</span>
+                Scrapes the visible DOM of the active tab.
+            </div>
+            <button id="scrape-trigger-btn"
+                class="w-full bg-accent-green text-white text-sm font-bold rounded-lg py-3 hover:opacity-90 transition-opacity shadow-sm flex items-center justify-center gap-2">
+                <span class="material-symbols-outlined text-lg">content_cut</span> Scrape Active Page
+            </button>
+            <pre id="scrape-output"
+                class="flex-1 bg-gray-900 text-green-400 p-3 rounded-lg text-[10px] font-mono overflow-auto min-h-[200px] whitespace-pre-wrap border border-gray-700">Metrics will appear here...</pre>
+        </div>
+    </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const tabApiBtn = document.getElementById('tab-api');
+        const tabScrapeBtn = document.getElementById('tab-scrape');
+        const sectionApi = document.getElementById('section-api');
+        const sectionScrape = document.getElementById('section-scrape');
+
+        function showDevSection(section) {
+            const active = ['bg-white','dark:bg-gray-600','text-primary','shadow-sm'];
+            const idle = ['text-gray-500'];
+            if (section === 'api') {
+                tabApiBtn.classList.add(...active);
+                tabApiBtn.classList.remove(...idle);
+                tabScrapeBtn.classList.remove(...active);
+                tabScrapeBtn.classList.add(...idle);
+                sectionApi.classList.remove('hidden');
+                sectionScrape.classList.add('hidden');
+            } else {
+                tabScrapeBtn.classList.add(...active);
+                tabScrapeBtn.classList.remove(...idle);
+                tabApiBtn.classList.remove(...active);
+                tabApiBtn.classList.add(...idle);
+                sectionScrape.classList.remove('hidden');
+                sectionApi.classList.add('hidden');
+            }
+        }
+
+        tabApiBtn.addEventListener('click', () => showDevSection('api'));
+        tabScrapeBtn.addEventListener('click', () => showDevSection('scrape')); 
+
+        // close button behavior
+        const closeDevBtn = document.getElementById('dev-close-btn');
+        if (closeDevBtn) {
+            closeDevBtn.addEventListener('click', () => {
+                if (window.leafAPI && window.leafAPI.toggleDevPanel) {
+                    window.leafAPI.toggleDevPanel(false);
+                }
+            });
+        }
+        // api tester
+        document.getElementById('api-send-btn').addEventListener('click', async () => {
+            const url = document.getElementById('api-url').value;
+            const method = document.getElementById('api-method').value;
+            const body = document.getElementById('api-body').value;
+            const out = document.getElementById('api-output');
+            out.innerText = 'Sending...';
+            const res = await window.leafAPI.apiTest({ url, method, body });
+            out.innerText = JSON.stringify(res, null, 2);
+        });
+
+        // scraper
+        document.getElementById('scrape-trigger-btn').addEventListener('click', async () => {
+            const out = document.getElementById('scrape-output');
+            out.innerText = 'Running scrape...';
+            const data = await window.leafAPI.scrapePage();
+            out.innerText = JSON.stringify(data, null, 2);
+        });
+
+        showDevSection('api');
+    });
+    </script>
+</body>
+</html>
